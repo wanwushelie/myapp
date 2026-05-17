@@ -1,0 +1,12 @@
+version: '3.9'
+services:
+  video-tool:
+    build: .
+    container_name: video-tool
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - /data/videos:/data/videos
+    restart: unless-stopped
